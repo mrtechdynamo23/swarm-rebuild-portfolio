@@ -340,21 +340,28 @@
     gsap.set(endChars, { yPercent: 115 });
     const opening = gsap.timeline({ paused: true });
     opening
-        .to('.grid-bg', { opacity: 1, duration: 1.4 }, .2)
-        .to(nameChars, { yPercent: 0, duration: .8, stagger: .06, ease: 'power4.out' }, .3)
-        .addLabel('photo', '<1.3')
-        .fromTo('.hero-photo .ph', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.8, ease: 'power2.out', force3D: true }, 'photo')
-        .from('.hero-side', { opacity: 0, duration: 1 }, 'photo+=.6')
+        .to('.grid-bg', { opacity: 1, duration: 1 }, 0)
+        .to(nameChars, { yPercent: 0, duration: .7, stagger: .035, ease: 'power4.out' }, 0)
+        .addLabel('photo', .35)
+        .fromTo('.hero-photo .ph', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 1.1, ease: 'power2.out', force3D: true }, 'photo')
+        .from('.hero-side', { opacity: 0, duration: .8 }, 'photo+=.3')
         .call(() => {
             dispatch($('.hero-bottom .desc'));
-            gsap.delayedCall(.8, () => dispatch($('.ctas')));
-        }, null, 'photo+=1.5')
-        .call(unlock, null, 'photo+=1.7');
+            gsap.delayedCall(.4, () => dispatch($('.ctas')));
+        }, null, 'photo+=.5');
 
     $('#heroPhoto')._p = { scan: document.createElement('i'), img: $('#heroPhoto img'), keep: true };
     $('#heroPhoto').append($('#heroPhoto')._p.scan); $('#heroPhoto')._p.scan.className = 'scan';
-    const ff = () => { if (opening.isActive()) opening.timeScale(4); };
-    ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, ff, { passive: true, once: true }));
+    let introDone = false;
+    const showHero = () => {
+        if (introDone) return;
+        introDone = true;
+        opening.progress(1);
+        ['.hero-bottom .desc', '.ctas'].forEach(sel => { const el = $(sel); if (el && el._p) finish(el); });
+    };
+    let introStarted = false;
+    const ff = () => { if (introStarted) showHero(); };
+    ['wheel', 'touchstart', 'keydown'].forEach(ev => addEventListener(ev, ff, { passive: true }));
 
     /* ================= scroll cinema ================= */
     const scenes = () => {
@@ -450,11 +457,11 @@
     };
 
     /* ================= loader ================= */
-    html.classList.add('loading');
+    html.classList.add('loading', 'locked');
     const spawn = gsap.timeline();
     AG.forEach((a, i) => {
         const box = { p: 0 };
-        spawn.set(a.mq, { x: a.x - 14, y: a.y - 14, width: 0, height: 0, opacity: 1 }, .3 + i * .45)
+        spawn.set(a.mq, { x: a.x - 14, y: a.y - 14, width: 0, height: 0, opacity: 1 }, .05 + i * .15)
             .to(box, {
                 p: 1, duration: .35, ease: 'power2.out',
                 onUpdate: () => { const s = 44 * box.p; gsap.set(a.mq, { width: s, height: s }); a.lbl.textContent = `${Math.round(s)} × ${Math.round(s)}`; }
@@ -463,11 +470,14 @@
             .to(a.mq, { opacity: 0, duration: .3 }, '<.15');
     });
 
+    // the name starts rising straight away; the rest of the page sets up underneath it
+    gsap.delayedCall(.3, () => { introStarted = true; opening.play(); });
+
     // real progress. Calculates based on prefetch
     const eager = $$('img').filter(img => img.loading !== 'lazy');
     let fontsDone = false;
-    const fontsReady = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 2500))]).then(() => { fontsDone = true; });
-    const pageLoaded = new Promise(r => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })));
+    const fontsReady = Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1200))]).then(() => { fontsDone = true; });
+    const pageLoaded = Promise.race([new Promise(r => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }))), new Promise(r => setTimeout(r, 1200))]);
     const shown = { v: 0 }, counter = $('#loader .ld-n');
     const tickCounter = () => {
         const real = (eager.filter(img => img.complete).length + (fontsDone ? 1 : 0)) / (eager.length + 1);
@@ -480,12 +490,9 @@
         gsap.ticker.remove(tickCounter);
         scenes();
         ScrollTrigger.refresh();
-        gsap.timeline()
-            .to(shown, { v: 1, duration: .4, ease: 'power1.out', onUpdate: () => { counter.textContent = String(Math.round(shown.v * 100)).padStart(3, '0'); } })
-            .to(counter, { opacity: 0, duration: .25 }, '+=.15')
-            .to('#loader .l', { xPercent: -101, duration: 1.2, ease: 'expo.inOut', force3D: true })
-            .to('#loader .r', { xPercent: 101, duration: 1.2, ease: 'expo.inOut', force3D: true }, '<')
-            .call(() => { html.classList.remove('loading'); AG.forEach(a => idle(a, true)); }, null, '-=.3')
-            .call(() => { $('#loader').remove(); opening.play(); });
+        html.classList.remove('loading');
+        AG.forEach(a => idle(a, true));
+        const ld = $('#loader'); if (ld) ld.remove();
+        unlock();
     });
 })();
