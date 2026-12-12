@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudharrshan S — SOC Analyst &amp; SAP Engineer</title>
+    <meta name="claude:search" content="A personal portfolio for a SOC analyst and SAP full-stack engineer. Animated agent cursors build each section live as the visitor scrolls, across experience, skills, projects, credentials and case files. Dark security-console look with teal accents and a resume download button.">
+    <meta name="description" content="Sudharrshan S — SOC Analyst (L1 & L2) on Microsoft Defender XDR, SAP & full-stack engineer, AI/ML. Chennai, India.">
+    <meta name="theme-color" content="#04090c">
+    <link rel="icon" href="assets/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="assets/hero-fallback.svg">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="js">
+    <!-- ===== LOADER ===== -->
+    <div id="loader">
+        <div class="lh l"></div>
+        <div class="lh r"></div>
+        <div class="ld-n mono">000</div>
+    </div>
+
+    <!-- ===== ATMOSPHERE ===== -->
+    <div class="grain"></div>
+    <div class="vignette"></div>
+    <div class="grid-bg"></div>
+
+    <!-- ===== PROGRESS & HUD ===== -->
+    <div class="progress"></div>
+    <header class="hud">
+        <a class="logo" href="#home">SUDHARRSHAN S</a>
+        <div class="status"><i></i><span id="status">Booting SOC console...</span></div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#knowledge">Skills</a>
+            <a href="#projects">Work</a>
+            <a href="#experience">Track</a>
+            <a href="#creds">Creds</a>
+            <a href="#life">Lab</a>
+            <a href="#deep">Cases</a>
+            <a href="#contact">Connect</a>
+        </nav>
+        <div class="pct mono"><span id="pct">00%</span></div>
+        <a class="cv mono" href="assets/Sudharrshan_S_Resume.pdf" download="Sudharrshan_S_Resume.pdf" aria-label="Download resume (PDF)">
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Resume
+        </a>
+    </header>
+
+    <!-- ===== AGENT SWARM OVERLAY ===== -->
+    <div id="agents"></div>
+
+    <main id="main">
+        <!-- ===== SCENE 01 - HERO ===== -->
+        <section id="home">
+            <div class="hero">
+                <figure class="hero-photo" id="heroPhoto">
+                    <!-- Put your portrait at assets/profile.jpg (4:5). Until then the shield artwork shows. -->
+                    <div class="ph"><img src="assets/profile.jpg" alt="Sudharrshan S" onerror="this.onerror=null;this.src='assets/hero-fallback.svg';this.classList.add('fb')"></div>
+                </figure>
+                <h1 class="hero-name" id="heroName" aria-label="Sudharrshan S">
+                    <span class="ln">Sudharrshan</span><span class="ln">S</span>
+                </h1>
+                <div class="hero-bottom">
+                    <p class="desc" data-b="words" data-l="Intro" data-manual>Security operations analyst hunting threats in Microsoft Defender XDR, and the engineer behind seven SAP-integrated enterprise portals. Based in Chennai, India.</p>
+                    <div class="ctas" data-b="pop" data-l="Actions" data-manual>
+                        <a href="assets/Sudharrshan_S_Resume.pdf" download="Sudharrshan_S_Resume.pdf" class="btn solid">Download resume ↓</a>
+                        <a href="#contact" class="btn">Get in touch →</a>
+                        <a href="https://linkedin.com/in/sudharrshan-s" class="btn" target="_blank" rel="noopener">LinkedIn</a>
+                        <a href="https://github.com/mrtechdynamo23" class="btn" target="_blank" rel="noopener">GitHub</a>
+                    </div>
+                </div>
+                <span class="hero-side l mono">Scene 01 — Genesis</span>
+                <span class="hero-side r mono">Chennai, IN - 13.08°N 80.27°E</span>
+                <div class="hero-fade"></div>
+            </div>
+        </section>
+
+        <!-- ===== SCENE 02 - ABOUT ===== -->
+        <section id="about" class="scene">
+            <div class="ghost fullname" aria-hidden="true">SUDHARRSHAN</div>
+            <div class="wrap">
+                <div class="s-head">
+                    <span class="mono" data-b="type" data-l="Scene"><b>Scene 02</b> — About</span>
+                    <h2 class="s-title" data-b="type" data-l="Heading">Who am I <span class="sl">/</span></h2>
+                </div>
+                <div class="about">
+                    <div>
+                        <figure class="media" data-b="img" data-l="Photo">
+                            <!-- Put a landscape photo at assets/about.jpg (16:10). Until then the console artwork shows. -->
+                            <img src="assets/about.jpg" alt="Sudharrshan S" loading="lazy" onerror="this.onerror=null;this.src='assets/about-fallback.svg';this.classList.add('fb')">
+                        </figure>
+                        <div class="cap mono"><span>Fig. 01</span><span>SOC &amp; SAP Engineering</span></div>
+                    </div>
+                    <div class="bio">
+                        <p data-b="words" data-l="Bio"><span class="k">(security)</span>Sudharrshan is a SOC Analyst working L1 and L2 for a Saudi-based enterprise on Microsoft Defender XDR: investigating incidents, hunting with KQL, and tracing email and identity failures to their root cause.</p>
+                        <p data-b="words" data-l="Bio"><span class="k">(engineering)</span>Before the SOC, he built and enhanced seven SAP-integrated portals across SD, MM, FI, HCM, PM, PP, EHSM and QM, with React, Angular, Node.js, Flutter and SAP UI5/BTP, and he ships AI/ML projects on the side.</p>
+                    </div>
+                </div>
+                <div class="cols2">
+                    <div>
+                        <h3 class="h3m mono" data-b="type" data-l="Label">/ Languages</h3>
+                        <div class="row" data-b="frame" data-l="Tamil"><span>Tamil</span><span class="mono"><b>01</b>Native</span></div>
+                        <div class="row" data-b="frame" data-l="English"><span>English</span><span class="mono"><b>02</b>Professional</span></div>
+                        <div class="row" data-b="frame" data-l="Hindi"><span>Hindi</span><span class="mono"><b>03</b>Conversational</span></div>
+                        <div class="row" data-b="frame" data-l="Telugu"><span>Telugu</span><span class="mono"><b>04</b>Conversational</span></div>
+                        <div class="row" data-b="frame" data-l="Arabic"><span>Arabic</span><span class="mono"><b>05</b>Basic</span></div>
+                    </div>
+                    <div>
+                        <h3 class="h3m mono" data-b="type" data-l="Label">/ Education</h3>
+                        <div class="uni" data-b="frame" data-l="Degree">
+                            <div class="badge mono">B.E.</div>
+                            <div><span class="mono">(degree) - 2022–2026</span><div class="t">SRM Valliammai Engineering College</div><div class="s">B.E. Computer Science and Engineering · CGPA 9.32</div></div>
+                        </div>
+                        <div class="uni" data-b="frame" data-l="Paper">
+                            <div class="badge mono">R&amp;D</div>
+                            <div><span class="mono">(research) - deep learning</span><div class="t">CRISPR gRNA efficiency with CNNs</div><div class="s">Published paper on predicting gRNA efficiency and off-target risk</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== MARQUEE TICKER ===== -->
+        <div class="ticker" aria-hidden="true"><div class="trk" id="trk1"></div><div class="trk" id="trk2"></div></div>
+
+        <!-- ===== SCENE 03 - KNOWLEDGE ===== -->
+        <section id="knowledge">
+            <div class="kn-stage">
+                <div class="kn-head wrap">
+                    <div class="s-head">
+                        <span class="mono" data-b="type" data-l="Scene"><b>Scene 03</b> — Skills</span>
+                        <h2 class="s-title" data-b="type" data-l="Heading">Knowledge <span class="sl">/</span></h2>
+                    </div>
+                </div>
+                <div id="knSlides"></div>
+                <div class="kn-count"><span id="knNow">01</span><small> / 07</small></div>
+                <div class="kn-bar"><i></i></div>
+            </div>
+        </section>
+
+        <!-- ===== SCENE 04 - PROJECTS ===== -->
+        <section id="projects">
+            <div class="pj-stage">
+                <div class="wrap">
+                    <div class="s-head">
+                        <span class="mono" data-b="type" data-l="Scene"><b>Scene 04</b> — Selected works - more on GitHub</span>
+                        <h2 class="s-title" data-b="type" data-l="Heading">Projects <span class="sl">/</span></h2>
+                    </div>
+                </div>
+                <div class="pj-track" id="pjTrack"></div>
+                <div class="pj-progress"><i></i></div>
+            </div>
+        </section>
+
+        <!-- ===== SCENE 05 - PHILOSOPHY (pinned) ===== -->
+        <section id="philosophy">
+            <div class="ghost light" aria-hidden="true">DEFEND</div>
+            <div class="wrap">
+                <div class="s-head" style="margin-bottom:28px">
+                    <span class="mono" data-b="type" data-l="Scene"><b>Scene 05</b> — How I work</span>
+                </div>
+                <h2 class="quote" id="quote">Investigate with evidence, <span class="q2">build with intention,</span> automate what repeats.</h2>
+                <p class="phil-p" data-b="words" data-l="Manifesto" data-manual>Every alert deserves a conclusion someone can verify, and every system deserves an integration that holds up in production. I work where security operations meet enterprise engineering.</p>
+                <div class="now">
+                    <div class="mono">Currently focused</div>
+                    <div class="chips hot" data-b="pop" data-l="Now" data-manual>
+                        <span>Defender XDR</span><span>KQL Hunting</span><span>Entra ID</span><span>Exchange Online</span><span>Threat Intelligence</span><span>SAP BTP</span><span>AI Agents</span><span>Copilot Studio</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SCENE 06 - EXPERIENCE ===== -->
+        <section id="experience" class="scene">
+            <div class="ghost" aria-hidden="true">TRACK</div>
+            <div class="wrap">
+                <div class="s-head">
+                    <span class="mono" data-b="type" data-l="Scene"><b>Scene 06</b> — Track record</span>
+                    <h2 class="s-title" data-b="type" data-l="Heading">Experience <span class="sl">/</span></h2>
+                </div>
+                <div class="exp">
+                    <div>
+                        <h3 class="h3m mono" data-b="type" data-l="Label">/ Career · KaarTech, Chennai</h3>
+                        <div class="job" data-b="frame" data-l="SOC Analyst">
+                            <div><div class="r">SOC Analyst (L1 &amp; L2)</div><div class="o">Chemanol (Methanol Chemicals Company), Saudi Arabia · Nov 2026 – Present</div></div>
+                            <span class="mono self">Now</span>
+                        </div>
+                        <div class="job" data-b="frame" data-l="SAP FDE">
+                            <div><div class="r">SAP Forward-Deployed Engineer</div><div class="o">Enterprise Applications &amp; Digital Transformation · Feb – Nov 2026 · Intern</div></div>
+                            <span class="mono">SAP</span>
+                        </div>
+                        <div class="job" data-b="frame" data-l="Degree">
+                            <div><div class="r">B.E. Computer Science</div><div class="o">SRM Valliammai Engineering College · CGPA 9.32</div></div>
+                            <span class="mono">Degree</span>
+                        </div>
+
+                        <h3 class="h3m mono stats-h" data-b="type" data-l="Label">/ In the SOC</h3>
+                        <div class="stats">
+                            <div class="stat" data-b="frame" data-l="Mail RCA"><b>~159</b><span>emails traced to a stale on-prem AD alias in a hybrid mail-routing RCA</span></div>
+                            <div class="stat" data-b="frame" data-l="Exposure"><b>337</b><span>endpoints &amp; servers mapped to new CVEs with KQL, tiered P1/P2/P3</span></div>
+                            <div class="stat" data-b="frame" data-l="AIR"><b>13</b><span>AIR actions triaged: false positives split from a live phishing campaign</span></div>
+                            <div class="stat" data-b="frame" data-l="Correlation"><b>4→1</b><span>Defender incidents traced to one cached SharePoint script</span></div>
+                            <div class="stat" data-b="frame" data-l="Report"><b>9</b><span>page forensic report proving no account takeover</span></div>
+                            <div class="stat" data-b="frame" data-l="Portals"><b>7</b><span>SAP-integrated enterprise portals built and enhanced</span></div>
+                        </div>
+                    </div>
+                    <div class="side">
+                        <div>
+                            <h3 class="h3m mono" data-b="type" data-l="Label">/ Core competencies</h3>
+                            <div class="chips" data-b="pop" data-l="Skills">
+                                <span>Incident Response</span><span>Threat Hunting</span><span>Phishing Analysis</span><span>Root Cause Analysis</span><span>Vulnerability Exposure</span><span>Email Forensics</span><span>Hybrid Identity</span><span>SAP Integration</span><span>Full-Stack</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="h3m mono" data-b="type" data-l="Label">/ Wins</h3>
+                            <div class="chips hot" data-b="pop" data-l="Wins">
+                                <span>Shaastra 2025 IIT Madras — Champion</span><span>TCS HackQuest — Top 5</span><span>Smart India Hackathon — Top 15</span><span>KaarTech AION — 3rd</span>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="h3m mono" data-b="type" data-l="Label">/ SAP domains</h3>
+                            <div class="chips" data-b="pop" data-l="SAP">
+                                <span>O2C</span><span>P2P</span><span>H2R</span><span>SD</span><span>MM</span><span>FI</span><span>HCM</span><span>PM</span><span>PP</span><span>EHSM</span><span>QM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SCENE 07 - CREDENTIALS ===== -->
+        <section id="creds" class="scene">
+            <div class="ghost" aria-hidden="true">CERTS</div>
+            <div class="wrap">
+                <div class="s-head">
+                    <span class="mono" data-b="type" data-l="Scene"><b>Scene 07</b> — Verified credentials</span>
+                    <h2 class="s-title" data-b="type" data-l="Heading">Certified <span class="sl">/</span></h2>
+                </div>
+                <div class="creds">
+                    <a class="cred ms" data-b="frame" data-l="AB-100" href="https://learn.microsoft.com/api/credentials/share/en-us/Sudharrshan/6222AD894BCCBBF5?sharingId=60BDB35E4A402758" target="_blank" rel="noopener">
+                        <span class="mono">Microsoft · AB-100 · Expert</span>
+                        <h3>Agentic AI Business Solutions Architect</h3>
+                        <span class="mono vf">Verify credential ↗</span>
+                    </a>
+                    <a class="cred ms" data-b="frame" data-l="AB-620" href="https://learn.microsoft.com/api/credentials/share/en-us/Sudharrshan/6E29F11E2B6E8F14?sharingId=60BDB35E4A402758" target="_blank" rel="noopener">
+                        <span class="mono">Microsoft · AB-620 · Associate</span>
+                        <h3>AI Agent Builder</h3>
+                        <span class="mono vf">Verify credential ↗</span>
+                    </a>
+                </div>
+                <div class="creds more">
+                    <div class="cred" data-b="frame" data-l="SAP"><span class="mono">SAP</span><h4>SAP Certified – Generative AI Developer</h4></div>
+                    <div class="cred" data-b="frame" data-l="Oracle"><span class="mono">Oracle</span><h4>Oracle Certified Professional: Java SE 21 Developer</h4></div>
+                    <div class="cred" data-b="frame" data-l="Bedrock"><span class="mono">Claude · AWS</span><h4>Claude in Amazon Bedrock</h4></div>
+                    <div class="cred" data-b="frame" data-l="Vertex"><span class="mono">Claude · Google Cloud</span><h4>Claude with Google Cloud's Vertex AI</h4></div>
+                    <div class="cred" data-b="frame" data-l="GCP"><span class="mono">Google Cloud</span><h4>Google Cloud Career Certificate</h4></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SCENE 08 - LAB / GALLERY ===== -->
+        <section id="life" class="scene">
+            <div class="ghost" aria-hidden="true">LAB</div>
+            <div class="wrap">
+                <div class="s-head">
+                    <span class="mono" data-b="type" data-l="Scene"><b>Scene 08</b> — Hunts, architectures &amp; snapshots</span>
+                    <h2 class="s-title" data-b="type" data-l="Heading">The lab <span class="sl">/</span></h2>
+                </div>
+                <div class="life" id="life-grid"></div>
+            </div>
+        </section>
+
+        <!-- ===== SCENE 09 - CASE FILES ===== -->
+        <section id="deep" class="scene">
+            <div class="ghost" aria-hidden="true">CASES</div>
+            <div class="wrap">
+                <div class="s-head">
+                    <span class="mono" data-b="type" data-l="Scene"><b>Scene 09</b> — Case files &amp; architecture</span>
+                    <h2 class="s-title" data-b="type" data-l="Heading">Deep dive <span class="sl">/</span></h2>
+                </div>
+                <div class="books">
+                    <article class="book" data-b="frame" data-l="Case file">
+                        <div class="stack">
+                            <img class="p3" src="assets/book-soc-p3.svg" alt="" loading="lazy">
+                            <img class="p2" src="assets/book-soc-p2.svg" alt="" loading="lazy">
+                            <img class="p1" src="assets/book-soc-p1.svg" alt="" loading="lazy">
+                            <img class="cv" src="assets/book-soc-cv.svg" alt="SOC case file: mail-flow root cause" loading="lazy">
+                        </div>
+                        <div>
+                            <div class="mono"><span>SOC case file</span><span>Hybrid identity · Exchange</span></div>
+                            <h3>The emails that never left the building</h3>
+                            <p>A silent delivery failure with no alert behind it. Traced the flow through Exchange Online message trace, ruled out a third-party signature relay, and followed recipient resolution into Entra Connect-synced proxyAddresses. About 159 emails over 30 days were being captured by a stale on-prem AD alias; the fix was defined at the AD level.</p>
+                            <div class="tags"><span>Exchange Online</span><span>Message Trace</span><span>Entra Connect</span><span>Root Cause</span></div>
+                            <a href="#contact" class="btn">Discuss this case →</a>
+                        </div>
+                    </article>
+                    <article class="book" data-b="frame" data-l="SAP suite">
+                        <div class="stack">
+                            <img class="p3" src="assets/book-sap-p3.svg" alt="" loading="lazy">
+                            <img class="p2" src="assets/book-sap-p2.svg" alt="" loading="lazy">
+                            <img class="p1" src="assets/book-sap-p1.svg" alt="" loading="lazy">
+                            <img class="cv" src="assets/book-sap-cv.svg" alt="SAP portal suite architecture" loading="lazy">
+                        </div>
+                        <div>
+                            <div class="mono"><span>Architecture</span><span>Seven SAP portals</span></div>
+                            <h3>One ERP, seven front doors</h3>
+                            <p>Customer, Vendor, Employee, Maintenance, Shop Floor, EHS and Quality portals over SAP. Three integration patterns: Angular on Node.js middleware reaching S/4HANA through RFC and SAP PI/PO; SAP UI5 on OData/CDS services over NetWeaver and BTP; and a Flutter app for Plant Maintenance work orders.</p>
+                            <div class="tags"><span>SAP UI5</span><span>OData / CDS</span><span>RFC · PI/PO</span><span>Angular</span><span>Flutter</span></div>
+                            <a href="#contact" class="btn">Talk SAP →</a>
+                        </div>
+                    </article>
+                    <article class="book" data-b="frame" data-l="Paper">
+                        <div class="stack">
+                            <img class="p3" src="assets/book-crispr-p3.svg" alt="" loading="lazy">
+                            <img class="p2" src="assets/book-crispr-p2.svg" alt="" loading="lazy">
+                            <img class="p1" src="assets/book-crispr-p1.svg" alt="" loading="lazy">
+                            <img class="cv" src="assets/book-crispr-cv.svg" alt="CRISPR gRNA CNN paper" loading="lazy">
+                        </div>
+                        <div>
+                            <div class="mono"><span>Research</span><span>Deep learning</span></div>
+                            <h3>Predicting CRISPR gRNA efficiency</h3>
+                            <p>“Deep Learning-Based Prediction of CRISPR gRNA Efficiency and Off-Target Risk Using Convolutional Neural Networks”: a CNN that encodes guide sequences and scores both efficiency and off-target risk.</p>
+                            <div class="tags"><span>Python</span><span>CNN</span><span>Sequence encoding</span><span>Explainability</span></div>
+                            <a href="https://rjwave.org/jaafr/viewpaperforall.php?paper=JAAFR2603799" class="btn" target="_blank" rel="noopener">Read the paper ↗</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SCENE 10 - CONTACT ===== -->
+        <section id="contact" class="scene">
+            <div class="ghost" aria-hidden="true">CONNECT</div>
+            <div class="wrap">
+                <div class="s-head">
+                    <span class="mono" data-b="type" data-l="Scene"><b>Scene 10</b> — Open to SOC, security &amp; SAP roles</span>
+                    <h2 class="s-title" data-b="type" data-l="Heading">Let's connect <span class="sl">/</span></h2>
+                </div>
+                <a class="big-mail" href="mailto:sudharrshancourse23@gmail.com" data-b="type" data-l="Email">sudharrshancourse23@gmail.com</a>
+                <div class="links">
+                    <div>
+                        <a class="lnk" href="assets/Sudharrshan_S_Resume.pdf" download="Sudharrshan_S_Resume.pdf" data-b="frame" data-l="Resume"><span>Resume</span><span class="mono">Download PDF ↓</span></a>
+                        <a class="lnk" href="https://linkedin.com/in/sudharrshan-s" target="_blank" rel="noopener" data-b="frame" data-l="LinkedIn"><span>LinkedIn</span><span class="mono">sudharrshan-s ↗</span></a>
+                        <a class="lnk" href="https://github.com/mrtechdynamo23" target="_blank" rel="noopener" data-b="frame" data-l="GitHub"><span>GitHub</span><span class="mono">@mrtechdynamo23 ↗</span></a>
+                        <a class="lnk" href="mailto:sudharrshancourse23@gmail.com" data-b="frame" data-l="Email"><span>Email</span><span class="mono">sudharrshancourse23@gmail.com</span></a>
+                    </div>
+                    <div>
+                        <h3 class="h3m mono" data-b="type" data-l="Label">/ Looking for</h3>
+                        <div class="chips" data-b="pop" data-l="Roles">
+                            <span>SOC Analyst</span><span>Security Engineer</span><span>Threat Hunting</span><span>Microsoft Security</span><span>SAP Technical</span><span>Solutions Engineering</span><span>AI Agents</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== END CREDITS ===== -->
+        <footer class="credits" id="credits">
+            <p class="mono acc" style="margin-bottom:22px">● Build complete · all incidents closed</p>
+            <div class="the-end" id="theEnd" aria-label="Case closed"><span class="ln">Case</span> <span class="ln o">Closed</span></div>
+            <dl>
+                <div><dt>Investigated &amp; engineered by</dt><dd>Sudharrshan S</dd></div>
+                <div><dt>Location</dt><dd>Chennai, Tamil Nadu, India</dd></div>
+                <div><dt>Take it with you</dt><dd><a href="assets/Sudharrshan_S_Resume.pdf" download="Sudharrshan_S_Resume.pdf" class="acc">Download resume ↓</a></dd></div>
+            </dl>
+            <div class="wrap"><div class="copy mono"><span>© 2026 Sudharrshan S — All rights reserved</span><span>SOC Analyst / SAP Engineer / Chennai, India</span></div></div>
+        </footer>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+    /* Only inside the Claude artifact preview, where plain download links are blocked. On a normal host this does nothing. */
+    {
+        if (window.claude && claude.use) claude.use('downloads').then(async dl => {
+            if (!dl) return;
+            let blob = null;
+            try { blob = await (await fetch('assets/Sudharrshan_S_Resume.pdf')).blob(); } catch (e) { return; }
+            document.querySelectorAll('a[download]').forEach(a => a.addEventListener('click', ev => {
+                ev.preventDefault();
+                dl.save({ filename: 'Sudharrshan_S_Resume.pdf', data: blob }).catch(() => {});
+            }));
+        }).catch(() => {});
+    }
+    </script>
+</body>
+</html>
