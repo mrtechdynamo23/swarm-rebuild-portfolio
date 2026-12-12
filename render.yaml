@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: sudharrshan-portfolio
+    name: sudharrshan
     runtime: static
     buildCommand: echo "static site, no build step"
     staticPublishPath: .
