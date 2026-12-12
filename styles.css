@@ -45,3 +45,5 @@
 .pj:hover{background:rgba(46,230,197,.08);border-color:rgba(46,230,197,.45)}
 /* lab captions sit under each image instead of over it */
 .life figcaption{position:relative;left:auto;right:auto;bottom:auto;border-width:1px 0 0;backdrop-filter:none;box-shadow:none}
+/* agent cursors are invisible unless they are building something */
+.cur.idle{opacity:0}

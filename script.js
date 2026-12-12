@@ -151,7 +151,9 @@
         a.cur = mk('cur', `<svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 2l7.6 19.2 2.7-8 7.9-2.8z" fill="${color}" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg><span>${name}</span>`);
         [a.gh, a.gv, a.caret, a.mq, a.cur].forEach(e => e.style.setProperty('--c', color));
         a.x = innerWidth / 2 + (i - 1) * Math.min(110, innerWidth * .22) - 40; a.y = innerHeight / 2 - 24;
-        gsap.set(a.cur, { x: a.x, y: a.y, scale: 0, opacity: 0 });
+        a.x = 40 + i * 60; a.y = innerHeight - 60;
+        gsap.set(a.cur, { x: a.x, y: a.y, scale: 1 });
+        a.cur.classList.add('idle'); a.away = true;
         return a;
     });
     const ROLE = { frame: 'layout', pop: 'layout', type: 'type', words: 'type', img: 'media' };
@@ -299,7 +301,7 @@
     const pump = async a => {
         if (a.busy) return;
         a.busy = true;
-        idle(a, false);
+        let shown = false;
         while (a.q.length) {
             const el = a.q.shift(), want = el._want, type = el.dataset.b;
             el._queued = false;
@@ -309,6 +311,11 @@
             if (R.bottom < -40 || R.top > innerHeight + 40 || R.right < 0 || R.left > innerWidth || (slide && gsap.getProperty(slide, 'opacity') < .3)) {
                 want === 'built' ? finish(el) : reset(el);
                 continue;
+            }
+            if (!shown) {
+                // jump (unseen) to just below-left of the job, then fade in
+                if (a.away) place(a, Math.max(8, R.left - 24), Math.min(innerHeight - 40, R.bottom + 18));
+                a.away = false; shown = true; idle(a, false);
             }
             say(a, want === 'built' ? VERB[type] : 'removing', el.dataset.l || el.tagName.toLowerCase());
             el._active = true;
@@ -320,6 +327,7 @@
         }
         a.busy = false;
         idle(a, true);
+        a.away = true;
     };
     const dispatch = (el, build = true) => {
         if (!el) return;
@@ -458,17 +466,6 @@
 
     /* ================= loader ================= */
     html.classList.add('loading', 'locked');
-    const spawn = gsap.timeline();
-    AG.forEach((a, i) => {
-        const box = { p: 0 };
-        spawn.set(a.mq, { x: a.x - 14, y: a.y - 14, width: 0, height: 0, opacity: 1 }, .05 + i * .15)
-            .to(box, {
-                p: 1, duration: .35, ease: 'power2.out',
-                onUpdate: () => { const s = 44 * box.p; gsap.set(a.mq, { width: s, height: s }); a.lbl.textContent = `${Math.round(s)} × ${Math.round(s)}`; }
-            }, '<')
-            .to(a.cur, { scale: 1, opacity: 1, duration: .45, ease: 'back.out(2.6)', clearProps: 'opacity' }, '>-.05')
-            .to(a.mq, { opacity: 0, duration: .3 }, '<.15');
-    });
 
     // the name starts rising straight away; the rest of the page sets up underneath it
     gsap.delayedCall(.3, () => { introStarted = true; opening.play(); });
@@ -486,12 +483,11 @@
     };
     gsap.ticker.add(tickCounter);
 
-    Promise.all([fontsReady, pageLoaded, spawn.then()]).then(() => {
+    Promise.all([fontsReady, pageLoaded]).then(() => {
         gsap.ticker.remove(tickCounter);
         scenes();
         ScrollTrigger.refresh();
         html.classList.remove('loading');
-        AG.forEach(a => idle(a, true));
         const ld = $('#loader'); if (ld) ld.remove();
         unlock();
     });
